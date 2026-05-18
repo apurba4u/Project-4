@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FitCache - Expenses</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "outline-variant": "#c6c6cd",
+                        "inverse-surface": "#213145",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "on-secondary-container": "#fefcff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "primary": "#000000",
+                        "on-primary-container": "#7c839b",
+                        "background": "#f8f9ff",
+                        "primary-container": "#131b2e",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#565e74",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-container": "#009668",
+                        "tertiary-container": "#002113",
+                        "outline": "#76777d",
+                        "surface-bright": "#f8f9ff",
+                        "on-background": "#0b1c30",
+                        "on-secondary-fixed": "#001a42",
+                        "on-surface": "#0b1c30",
+                        "secondary-container": "#2170e4",
+                        "primary-fixed": "#dae2fd",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#000000",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#131b2e",
+                        "secondary": "#0058be",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-variant": "#d3e4fe",
+                        "inverse-primary": "#bec6e0",
+                        "surface-dim": "#cbdbf5",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#eff4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "xl": "64px",
+                        "base": "8px",
+                        "md": "24px",
+                        "lg": "48px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-background docked full-width top-0 z-40 fixed">
+<div class="flex justify-between items-center w-full px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high">
+<img alt="User" class="w-full h-full object-cover" data-alt="A professional studio portrait of a young fitness enthusiast with a friendly expression, set against a clean, minimalist off-white background. The lighting is soft and high-key, reflecting a modern light-mode aesthetic with vibrant clarity and sharp focus. The individual wears high-quality athletic apparel in deep navy and electric blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcfhcvnrbYCzWvyeqY3RlxwSpxxXZ6sRg_mw1iQkTZjAUg8-T5SIQOSeYChsP94-T7tdKmsOkMUThGVpne54POr7JvJzpiiTKveCHb8P8TG85kTXaWFEOw0Yb5IeheH6bRBLDdo0xR1GsNmvx-gM9d-H0m4WqpSUVa7o_yRWJPdSmt50cq_2w4OKOAlcCAZ-G1TAmFRmWthOJ9EiMMqrYDQuECAF1z2jC6zObsgde55UW5z_Mbvx7aQj11ZWi0GgxfJauGSkJBgYhh"/>
+</div>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile font-bold text-secondary dark:text-secondary-fixed-dim">FitCache</h1>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-on-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors p-2 rounded-full" data-icon="notifications">notifications</button>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile space-y-md">
+<!-- Summary Header: Remaining Budget -->
+<section class="bg-surface-container-lowest rounded-xl p-md shadow-[0_4px_20px_0_rgba(11,28,48,0.04)] border border-outline-variant/30">
+<div class="flex justify-between items-end mb-sm">
+<div>
+<p class="text-label-lg font-label-lg text-on-surface-variant">Remaining Budget</p>
+<p class="text-headline-lg font-headline-lg text-on-surface">$1,240.50</p>
+</div>
+<div class="text-right">
+<p class="text-label-sm font-label-sm text-on-surface-variant">Spent: $4,759.50</p>
+<p class="text-label-sm font-label-sm text-error font-semibold">82% of $6,000</p>
+</div>
+</div>
+<!-- Progress Bar (turns amber/red when >80% spent) -->
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full transition-all duration-500" style="width: 82%;"></div>
+</div>
+<p class="mt-sm text-label-sm font-label-sm text-on-surface-variant italic">You've spent more than usual on 'Food &amp; Dining' this month.</p>
+</section>
+<!-- Filters: Simple chips -->
+<section class="flex gap-sm overflow-x-auto pb-2 -mx-margin-mobile px-margin-mobile no-scrollbar">
+<button class="bg-secondary text-on-secondary px-md py-1.5 rounded-full text-label-lg font-label-lg whitespace-nowrap shadow-sm">All</button>
+<button class="bg-surface-container-high text-on-surface px-md py-1.5 rounded-full text-label-lg font-label-lg whitespace-nowrap hover:bg-surface-container-highest transition-colors border border-outline-variant/20">Food</button>
+<button class="bg-surface-container-high text-on-surface px-md py-1.5 rounded-full text-label-lg font-label-lg whitespace-nowrap hover:bg-surface-container-highest transition-colors border border-outline-variant/20">Transport</button>
+<button class="bg-surface-container-high text-on-surface px-md py-1.5 rounded-full text-label-lg font-label-lg whitespace-nowrap hover:bg-surface-container-highest transition-colors border border-outline-variant/20">Bills</button>
+<button class="bg-surface-container-high text-on-surface px-md py-1.5 rounded-full text-label-lg font-label-lg whitespace-nowrap hover:bg-surface-container-highest transition-colors border border-outline-variant/20">Fitness</button>
+<button class="bg-surface-container-high text-on-surface px-md py-1.5 rounded-full text-label-lg font-label-lg whitespace-nowrap hover:bg-surface-container-highest transition-colors border border-outline-variant/20">Health</button>
+</section>
+<!-- List View: Expenses -->
+<section class="space-y-sm">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md text-on-surface">Recent Expenses</h2>
+<button class="text-secondary text-label-lg font-label-lg">View Trends</button>
+</div>
+<div class="space-y-base">
+<!-- Date Header -->
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mt-4">Today, Oct 24</p>
+<!-- Expense Item -->
+<div class="bg-surface-container-lowest rounded-xl p-md flex items-center gap-md border border-outline-variant/20 hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed-dim/20 flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+</div>
+<div class="flex-1">
+<p class="text-label-lg font-label-lg text-on-surface">Artisan Kitchen</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Food &amp; Dining</p>
+</div>
+<div class="text-right">
+<p class="text-label-lg font-label-lg text-on-surface">-$42.00</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">12:45 PM</p>
+</div>
+</div>
+<!-- Expense Item -->
+<div class="bg-surface-container-lowest rounded-xl p-md flex items-center gap-md border border-outline-variant/20 hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/50 flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+</div>
+<div class="flex-1">
+<p class="text-label-lg font-label-lg text-on-surface">Uber Trip</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Transport</p>
+</div>
+<div class="text-right">
+<p class="text-label-lg font-label-lg text-on-surface">-$18.50</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">08:15 AM</p>
+</div>
+</div>
+<!-- Date Header -->
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mt-4">Yesterday, Oct 23</p>
+<!-- Expense Item -->
+<div class="bg-surface-container-lowest rounded-xl p-md flex items-center gap-md border border-outline-variant/20 hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/50 flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+</div>
+<div class="flex-1">
+<p class="text-label-lg font-label-lg text-on-surface">Peak Gym Membership</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Fitness</p>
+</div>
+<div class="text-right">
+<p class="text-label-lg font-label-lg text-on-surface">-$85.00</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">06:00 PM</p>
+</div>
+</div>
+<!-- Expense Item -->
+<div class="bg-surface-container-lowest rounded-xl p-md flex items-center gap-md border border-outline-variant/20 hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</div>
+<div class="flex-1">
+<p class="text-label-lg font-label-lg text-on-surface">Electric Bill</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Bills</p>
+</div>
+<div class="text-right">
+<p class="text-label-lg font-label-lg text-on-surface">-$112.30</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">10:20 AM</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB: Add Expense Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-transform z-30">
+<span class="material-symbols-outlined text-[32px]" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest dark:bg-inverse-surface shadow-[0_-4px_20px_0_rgba(11,28,48,0.04)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim bg-secondary-container/10 rounded-xl px-3 py-1 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-label-sm font-label-sm">Expenses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="text-label-sm font-label-sm">Fitness</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="text-label-sm font-label-sm">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-3 py-1 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>
